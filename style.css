@@ -4,13 +4,21 @@
   box-sizing: border-box;
 }
 
+;
+
+:root {
+  --primary-color: rgb(194, 194, 194);
+  --secondary-color: rgb(51, 51, 51);
+}
+
 body {
   background: rgb(194, 194, 194);
   color: rgb(51, 51, 51);
 }
 
 body>header {
-  padding: 0 2vw;
+  /* background-color: black; */
+  padding: 0 1vw;
   height: 18vh;
   width: 100%;
   display: flex;
@@ -19,11 +27,12 @@ body>header {
   gap: 10rem;
   position: fixed;
   z-index: 1000;
-  background: transparent;
+  background: rgba(194, 194, 194, 0.726);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   top: 0;
   left: 0;
+
 }
 
 .title {
@@ -51,6 +60,8 @@ header>.nav-bar {
   justify-content: space-between;
   gap: 4rem;
   cursor: pointer;
+
+
 }
 
 .nav-bar>h3 {
@@ -81,18 +92,21 @@ header>.nav-bar {
   align-items: center;
   justify-content: center;
   /* padding: 0 2vw; */
-  gap: 3rem;
+  gap: 5rem;
   margin-top: 2vh;
+  z-index: -1;
 }
 
 .user-greet {
   margin-top: 20vh;
-  border: 1.6px solid rgb(114, 114, 114);
+  /* border: 1.6px solid rgb(114, 114, 114); */
   border-radius: 10px;
-  width: 38%;
+  width: 35%;
   height: 28vh;
   padding: 2vh 2vh;
   margin-left: 3.5vw;
+  background-color: rgb(51, 51, 51);
+  color: rgb(194, 194, 194);
 
 }
 
@@ -117,13 +131,11 @@ header>.nav-bar {
   justify-content: space-around;
   flex-direction: row;
   padding: 0vh 1vw;
-  width: 58%;
+  width: 70%;
   height: 28vh;
   margin-left: auto;
   margin-right: 2.2vw;
   gap: 1rem;
-  border: 1.6px solid rgb(114, 114, 114);
-  border-radius: 10px;
 }
 
 .time-display>h1 {
@@ -131,6 +143,7 @@ header>.nav-bar {
   font-family: "Space Mono", monospace;
   font-weight: 400;
   font-style: normal;
+  text-shadow: 7.5px 8px 8px rgb(145, 144, 144);
 
 }
 
@@ -148,4 +161,113 @@ header>.nav-bar {
   font-family: "Space Mono", monospace;
   font-weight: 400;
   font-style: normal;
+}
+
+.dashboards {
+  margin-top: 8vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 35vh;
+  width: 100%;
+  padding: 0 3.5vw;
+  position: relative;
+}
+
+.dashboards>.card1,
+.dashboards>.card2,
+.dashboards>.card3,
+.dashboards>.card4 {
+  border: 1.7px solid rgb(100, 100, 100);
+  padding: 2vh 2vw;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2rem;
+  border-radius: 6px;
+  transition: all 0.2s ease-in;
+}
+
+.card1:hover,
+.card2:hover,
+.card3:hover,
+.card4:hover {
+  background-color: rgb(51, 51, 51);
+  border: none;
+  color: rgb(194, 194, 194);
+  transform: translateY(-15px);
+}
+
+.dashboards h2 {
+  font-size: 1.5rem;
+  font-family: "Space Mono", monospace;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.dashboards h1 {
+  font-size: 5rem;
+  font-family: "Space Mono", monospace;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.search-bar {
+  margin-top: 10vh;
+  margin-bottom: 10vh;
+  height: 10vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#search-bar {
+  width: 93%;
+  padding: 3vh 1vw;
+  border: none;
+  background-color: rgb(51, 51, 51);
+  border-radius: 5px;
+  font-size: 1.2rem;
+  color: rgb(194, 194, 194);
+  font-family: "Space Mono", monospace;
+  font-weight: 500;
+  font-style: normal;
+}
+
+#search-bar::placeholder {
+  font-size: 1.2rem;
+  color: var(--primary-color);
+  font-family: "Space Mono", monospace;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.actions {
+  margin-top: 13vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5rem;
+  margin-bottom: 10vh;
+}
+
+.actions>button {
+  padding: 3vh 6vw;
+  background-color: rgb(194, 194, 194);;
+  color: rgb(51, 51, 51);
+  border: 1.6px solid rgb(51, 51, 51);
+  border-radius: 6px;
+  font-size: 1.3rem;
+  font-family: "Space Mono", monospace;
+  font-weight: 500;
+  font-style: normal;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+button:hover{
+  background-color: rgb(51, 51, 51);
+  color: rgb(194, 194, 194);
+  transform: translateY(-10px);
 }
