@@ -1,6 +1,7 @@
 function clock() {
   const now = new Date();
 
+  const rawHours = now.getHours();
   let hours = String(now.getHours()).padStart(2, "0");
   const minutes = String(now.getMinutes()).padStart(2, "0");
   // const seconds = String(now.getSeconds()).padStart(2, "0");
@@ -13,6 +14,8 @@ function clock() {
   const timeFormat = `${hours}:${minutes}`;
 
   document.querySelector(".time-display h1").textContent = `${timeFormat}`;
+
+  greet(rawHours);
 }
 clock();
 
@@ -36,6 +39,6 @@ day();
 function greet(hours) {
   let userGreet = document.querySelector(".user-greet h2");
 
-  userGreet.textContent = hours >= 17 ? "Good Evening" : hours >=12 ? "Good Afternoon" : hours >=6 ? "Good Morning" : "It's Midnight";
+  userGreet.textContent = hours >= 17 ? "Good Evening" : hours >=12 ? "Good Afternoon" : hours >=5 ? "Good Morning" : "It's Midnight";
 }
-greet();
+setInterval(clock, 1000);
