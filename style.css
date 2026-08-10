@@ -4,7 +4,15 @@
   box-sizing: border-box;
 }
 
-;
+.patients {
+  margin-top: 20vh;
+}
+
+.patients,
+.appointments,
+.doctors {
+  scroll-margin-top: 20vh;
+}
 
 :root {
   --primary-color: rgb(194, 194, 194);
@@ -14,6 +22,7 @@
 body {
   background: rgb(194, 194, 194);
   color: rgb(51, 51, 51);
+  transition: all 0.3s;
 }
 
 body>header {
@@ -69,6 +78,10 @@ header>.nav-bar {
   font-weight: 400;
   font-style: normal;
   transition: transform 0.2s ease-in-out;
+}
+
+#home {
+  border-bottom: 1.7px solid rgb(51, 51, 51);
 }
 
 .nav-bar>h3:hover {
@@ -214,23 +227,25 @@ header>.nav-bar {
 }
 
 .search-bar {
-  margin-top: 10vh;
-  margin-bottom: 10vh;
+  margin-top: 5vh;
+  margin-bottom: 5vh;
   height: 10vh;
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  padding: 0 6.5vh;
 }
 
 #search-bar {
-  width: 93%;
-  padding: 3vh 1vw;
+  width: 90%;
+  padding: 2vh 1vw;
   border: none;
-  background-color: rgb(51, 51, 51);
+  background-color: transparent;
+  border: 1.7px solid rgb(51, 51, 51);
   border-radius: 5px;
   font-size: 1.2rem;
-  color: rgb(194, 194, 194);
+  color: rgb(51, 51, 51);
   font-family: "Space Mono", monospace;
   font-weight: 500;
   font-style: normal;
@@ -238,7 +253,7 @@ header>.nav-bar {
 
 #search-bar::placeholder {
   font-size: 1.2rem;
-  color: var(--primary-color);
+  color: rgb(51, 51, 51);
   font-family: "Space Mono", monospace;
   font-weight: 500;
   font-style: normal;
@@ -255,7 +270,8 @@ header>.nav-bar {
 
 .actions>button {
   padding: 3vh 6vw;
-  background-color: rgb(194, 194, 194);;
+  background-color: rgb(194, 194, 194);
+  ;
   color: rgb(51, 51, 51);
   border: 1.6px solid rgb(51, 51, 51);
   border-radius: 6px;
@@ -266,8 +282,504 @@ header>.nav-bar {
   cursor: pointer;
   transition: all 0.2s ease-in-out;
 }
-button:hover{
+
+button:hover {
   background-color: rgb(51, 51, 51);
   color: rgb(194, 194, 194);
   transform: translateY(-10px);
+}
+
+.patient-search {
+  width: 100%;
+  margin-top: 6vh;
+  overflow-x: hidden;
+  padding: 0 3vw;
+  overflow-y: auto;
+  max-height: 45vh;
+  margin-bottom: 10vh;
+}
+
+.text>h2 {
+  font-family: "Space Mono", monospace;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 2rem;
+  padding: 0 3vw;
+}
+
+.patient-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "Space Mono", monospace;
+  font-weight: 500;
+  font-style: normal;
+  color: #242424;
+}
+
+.patient-table th,
+.patient-table td {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  padding: 18px 20px;
+  text-align: left;
+  border-bottom: 1px solid #555;
+}
+
+.patient-table thead {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  border-top: 1px solid #555;
+  border-bottom: 2px solid #242424;
+  background-color: rgb(51, 51, 51);
+  color: rgb(204, 203, 203);
+
+}
+
+.patient-table th {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.patient-table td {
+  font-size: 16px;
+}
+
+.patient-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.patient-table tbody tr:hover {
+  background-color: #d2d2d2;
+}
+
+.view-patient {
+  padding: 9px 16px;
+  border: 1px solid #242424;
+  background: transparent;
+  color: #242424;
+  font-family: "Space Mono", monospace;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 5px;
+}
+
+.view-patient:hover {
+  background: #242424;
+  color: #fff;
+}
+
+.book-patient {
+  padding: 9px 16px;
+  border: 1px solid #242424;
+  background: transparent;
+  color: #242424;
+  font-family: "Space Mono", monospace;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 5px;
+}
+
+.book-patient:hover {
+  background: #242424;
+  color: #fff;
+}
+
+.appointments {
+  width: 100%;
+  margin-top: 20vh;
+  margin-bottom: 10vh;
+}
+
+.appointments>h2 {
+  font-family: "Space Mono", monospace;
+  font-weight: 500;
+  font-style: normal;
+  padding: 0 5vw;
+  font-size: 2rem;
+}
+
+.appointment-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  margin-bottom: 25px;
+  padding: 0 5vw;
+}
+
+.appointment-filters {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: 5vh;
+}
+
+.filter-btn {
+  padding: 10px 18px;
+  border: 1px solid #555;
+  background: transparent;
+  color: #242424;
+  font-family: monospace;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 6px;
+  font-family: "Space Mono", monospace;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: #242424;
+  color: #fff;
+}
+
+.time-filter {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 7px;
+}
+
+.time-filter label {
+  font-family: "Space Mono", monospace;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.time-filter input {
+  padding: 10px 14px;
+  border: 1px solid #555;
+  background: transparent;
+  color: #242424;
+  font-family: monospace;
+  font-size: 18px;
+  outline: none;
+}
+
+.time-filter input:focus {
+  border-color: #242424;
+}
+
+.appointments>.search-bar-appoint {
+  width: 100%;
+  margin-bottom: 5vh;
+  text-align: left;
+  padding: 0 5vw;
+  margin-top: 4vh;
+}
+
+#search-bar-appoint {
+  padding: 2vh 2vw;
+  width: 52.5%;
+  background-color: transparent;
+  border: 1.7px solid rgb(51, 51, 51);
+  border-radius: 6px;
+  font-family: "Space Mono", monospace;
+  font-weight: 500;
+  font-style: normal;
+  color: rgb(51, 51, 51);
+  font-size: 1rem;
+}
+
+#search-bar-appoint::placeholder {
+  color: rgb(51, 51, 51);
+}
+
+.appointment-table-wrapper {
+  width: 93%;
+  margin: 0 auto;
+  overflow-x: auto;
+  max-height: 40vh;
+}
+
+.appointment-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #242424;
+  font-family: "Space Mono", monospace;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 25px;
+}
+
+.appointment-table th,
+.appointment-table td {
+  padding: 18px 20px;
+  text-align: left;
+  border-bottom: 1px solid #555;
+}
+
+.appointment-table thead {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  border-top: 1px solid #555;
+  border-bottom: 2px solid #242424;
+  background-color: rgb(51, 51, 51);
+  color: rgb(194, 194, 194);
+}
+
+.appointment-table th {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.appointment-table td {
+  font-size: 15px;
+}
+
+.appointment-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.appointment-table tbody tr:hover {
+  background-color: #d2d2d2;
+}
+
+/* Status */
+
+.appointment-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border: none;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 6px;
+}
+
+.appointment-status.scheduled {
+  background: #f3e73b;
+  color: #6b5810;
+}
+
+.appointment-status.waiting {
+  background: #e28306;
+  color: #fcfcfc;
+}
+
+.appointment-status.consultation {
+  background: #94f875;
+  color: #161616;
+}
+
+.appointment-status.completed {
+  background: #179b17;
+  color: #f0f1f0;
+}
+
+.appointment-status.cancelled {
+  background: #f55252;
+  color: #f0f1f0;
+}
+
+#status-update {
+  padding: .6vh 0.50vw;
+  background-color: rgb(194, 194, 194);
+  border: 1.6 solid rgb(51, 51, 51);
+  border-radius: 6px;
+  font-family: "Space Mono", monospace;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 1rem;
+}
+
+.doctors {
+  width: 100%;
+  margin-top: 15vh;
+  margin-bottom: 10vh;
+}
+
+.doctors>h2 {
+  margin-left: 4vw;
+  margin-bottom: 4vh;
+  font-family: "Space Mono", monospace;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 2rem;
+}
+
+.doctor-controls {
+  width: 92%;
+  max-width: 1600px;
+  margin: 0 auto 25px;
+}
+
+.doctor-filters {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.doctor-filter {
+  padding: 10px 18px;
+
+  border: 1px solid #555;
+  background: transparent;
+  color: #242424;
+
+  font-family: "Space Mono", monospace;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 16px;
+
+  cursor: pointer;
+  border-radius: 6px;
+
+  transition: all 0.2s ease;
+}
+
+.doctor-filter:hover,
+.doctor-filter.active {
+  background: #242424;
+  color: #fff;
+}
+
+
+/* Table */
+
+.doctor-table-wrapper {
+  width: 92%;
+  max-width: 1600px;
+  margin: 0 auto;
+  max-height: 40vh;
+  overflow-x: auto;
+}
+
+.doctor-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  color: #242424;
+  font-family: "Space Mono", monospace;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.doctor-table th,
+.doctor-table td {
+  padding: 18px 20px;
+
+  text-align: left;
+
+  border-bottom: 1px solid #555;
+}
+
+.doctor-table thead {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  border-top: 1px solid #555;
+  border-bottom: 2px solid #242424;
+  background-color: rgb(51, 51, 51);
+  color: rgb(194, 194, 194);
+}
+
+.doctor-table th {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  font-size: 16px;
+  font-weight: 500;
+
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.doctor-table td {
+  font-size: 15px;
+}
+
+.doctor-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.doctor-table tbody tr:hover {
+  background-color: #d2d2d2;
+}
+
+
+/* Status */
+
+.doctor-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 6px 10px;
+
+  border: 1px solid transparent;
+
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 6px;
+}
+
+.doctor-status.available {
+  background: #33e733;
+  color: #000000;
+}
+
+.doctor-status.consultation {
+  background: #f8e538;
+  color: #000000;
+}
+
+.doctor-status.not-available {
+  background: #fa6c53;
+  color: #ffffff;
+}
+
+.doctor-status.offline {
+  background: #e3e3e3;
+  color: #555;
+}
+
+.doctors>.search-bar-doctor {
+  width: 100%;
+  margin-bottom: 5vh;
+  text-align: left;
+  padding: 0 4vw;
+  margin-top: 4vh;
+}
+
+#search-bar-doctor {
+  padding: 2vh 2vw;
+  width: 52.5%;
+  background-color: transparent;
+  border: 1.7px solid rgb(51, 51, 51);
+  border-radius: 6px;
+  font-family: "Space Mono", monospace;
+  font-weight: 500;
+  font-style: normal;
+  color: rgb(51, 51, 51);
+  font-size: 1rem;
+}
+
+#search-bar-doctor::placeholder {
+  color: rgb(51, 51, 51);
 }
