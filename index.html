@@ -30,10 +30,10 @@
         <h3>The zero-wait front desk platform for modern clinics</h3>
       </div>
       <div class="nav-bar">
-        <h3>Home</h3>
-        <h3>Appointments</h3>
-        <h3>Patients</h3>
-        <h3>Doctors</h3>
+        <h3 id="home">Home</h3>
+        <h3 data-target="appointments">Appointments</h3>
+        <h3 data-target="patients">Patients</h3>
+        <h3 data-target="doctors">Doctors</h3>
       </div>
       <div class="account">
         <i class="ri-account-circle-2-fill"></i>
@@ -71,14 +71,295 @@
         <h1>0</h1>
       </div>
     </div>
-     <div class="actions">
+    <div class="actions">
       <button>Register Patient</button>
       <button>Book Appointment</button>
     </div>
-    <div class="search-bar">
-      <input type="search" name="search-bar" id="search-bar" placeholder="Search Patients by Name / ID             &   Hit Enter to get Search results">
-    </div>
+    <div class="patients">
+      <div class="text">
+        <h2>Patients</h2>
+      </div>
 
+      <div class="search-bar">
+        <input
+          type="search"
+          name="search-bar"
+          id="search-bar"
+          placeholder="Search Patients by Name / ID             &   Hit Enter to get Search results"
+        />
+      </div>
+      <div class="patient-search">
+        <table class="patient-table">
+          <thead>
+            <tr>
+              <th>Sl. No.</th>
+              <th>Patient ID</th>
+              <th>Name</th>
+              <th>Phone Number</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>01</td>
+              <td>PT-001</td>
+              <td>Rahul Kumar</td>
+              <td>9876543210</td>
+              <td>
+                <button class="view-patient" type="button">
+                  View <Patient> </Patient>
+                </button>
+                <button class="book-patient" type="button">
+                  Book Appointment
+                </button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>02</td>
+              <td>PT-002</td>
+              <td>Priya Sharma</td>
+              <td>9123456780</td>
+              <td>
+                <button class="view-patient" type="button">View Patient</button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>03</td>
+              <td>PT-003</td>
+              <td>Arjun Rao</td>
+              <td>9988776655</td>
+              <td>
+                <button class="view-patient" type="button">View More</button>
+              </td>
+            </tr>
+            <tr>
+              <td>04</td>
+              <td>PT-004</td>
+              <td>Arjun Rao</td>
+              <td>9988776655</td>
+              <td>
+                <button class="view-patient" type="button">View More</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="appointments">
+      <h2>Appointments</h2>
+      <div class="appointment-controls">
+        <div class="appointment-filters">
+          <button class="filter-btn active" data-status="all">All</button>
+
+          <button class="filter-btn" data-status="scheduled">Scheduled</button>
+
+          <button class="filter-btn" data-status="waiting">Waiting</button>
+
+          <button class="filter-btn" data-status="consultation">
+            In Consultation
+          </button>
+
+          <button class="filter-btn" data-status="completed">Completed</button>
+          <button class="filter-btn" data-status="cancelled">Cancelled</button>
+        </div>
+
+        <div class="time-filter">
+          <label for="appointment-time">Sort by time</label>
+          <input type="time" id="appointment-time" />
+        </div>
+      </div>
+      <div class="search-bar-appoint">
+        <input
+          type="search"
+          name="search-bar"
+          id="search-bar-appoint"
+          placeholder="Search Patients by Name  &   Hit Enter to get Search results"
+        />
+      </div>
+
+      <div class="appointment-table-wrapper">
+        <table class="appointment-table">
+          <thead>
+            <tr>
+              <th>Sl. No.</th>
+              <th>Patient Name</th>
+              <th>Time</th>
+              <th>Date</th>
+              <th>Doctor Assigned</th>
+              <th>Type</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>01</td>
+              <td>Rahul Kumar</td>
+              <td>09:30 AM</td>
+              <td>09 Aug 2026</td>
+              <td>Dr. Ananya Rao</td>
+              <td>General</td>
+              <td>
+                <span class="appointment-status scheduled"> Scheduled </span>
+                <select name="" id="status-update">
+                  <option value="" selected disabled>Update</option>
+                  <option value="Scheduled">Scheduled</option>
+                  <option value="Waiting">Waiting</option>
+                  <option value="In Consultation">In Consultation</option>
+                  <option value="Completed">Completed</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+              </td>
+            </tr>
+
+            <tr>
+              <td>02</td>
+              <td>Priya Sharma</td>
+              <td>10:15 AM</td>
+              <td>09 Aug 2026</td>
+              <td>Dr. Vikram Shah</td>
+              <td>Follow-up</td>
+              <td>
+                <span class="appointment-status waiting"> Waiting </span>
+              </td>
+            </tr>
+
+            <tr>
+              <td>03</td>
+              <td>Arjun Rao</td>
+              <td>11:00 AM</td>
+              <td>09 Aug 2026</td>
+              <td>Dr. Ananya Rao</td>
+              <td>General</td>
+              <td>
+                <span class="appointment-status consultation">
+                  In Consultation
+                </span>
+              </td>
+            </tr>
+
+            <tr>
+              <td>04</td>
+              <td>Neha Patel</td>
+              <td>12:30 PM</td>
+              <td>09 Aug 2026</td>
+              <td>Dr. Vikram Shah</td>
+              <td>Follow-up</td>
+              <td>
+                <span class="appointment-status completed"> Completed </span>
+              </td>
+            </tr>
+            <tr>
+              <td>05</td>
+              <td>Neha Patel</td>
+              <td>12:30 PM</td>
+              <td>09 Aug 2026</td>
+              <td>Dr. Vikram Shah</td>
+              <td>Follow-up</td>
+              <td>
+                <span class="appointment-status cancelled"> Cancelled </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="doctors">
+      <h2>Doctors</h2>
+      <div class="doctor-controls">
+        <div class="doctor-filters">
+          <button class="doctor-filter active" data-status="all">All</button>
+
+          <button class="doctor-filter" data-status="available">
+            Available
+          </button>
+
+          <button class="doctor-filter" data-status="consultation">
+            In Consultation
+          </button>
+
+          <button class="doctor-filter" data-status="not-available">
+            Not Available
+          </button>
+
+          <button class="doctor-filter" data-status="offline">Offline</button>
+        </div>
+      </div>
+      <div class="search-bar-doctor">
+        <input
+          type="search"
+          name="search-bar"
+          id="search-bar-doctor"
+          placeholder="Search Doctors by Name / ID  &   Hit Enter to get Search results"
+        />
+      </div>
+
+      <div class="doctor-table-wrapper">
+        <table class="doctor-table">
+          <thead>
+            <tr>
+              <th>Sl. No.</th>
+              <th>Doctor ID</th>
+              <th>Name</th>
+              <th>Timings</th>
+              <th>Specialization</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>01</td>
+              <td>DR-001</td>
+              <td>Dr. Ananya Rao</td>
+              <td>09:00 AM — 05:00 PM</td>
+              <td>Physician</td>
+              <td>
+                <span class="doctor-status available"> Available </span>
+              </td>
+            </tr>
+
+            <tr>
+              <td>02</td>
+              <td>DR-002</td>
+              <td>Dr. Vikram Shah</td>
+              <td>10:00 AM — 06:00 PM</td>
+              <td>Cardiologist</td>
+              <td>
+                <span class="doctor-status consultation">
+                  In Consultation
+                </span>
+              </td>
+            </tr>
+
+            <tr>
+              <td>03</td>
+              <td>DR-003</td>
+              <td>Dr. Meera Nair</td>
+              <td>09:30 AM — 03:30 PM</td>
+              <td>Pediatrician</td>
+              <td>
+                <span class="doctor-status not-available"> Not Available </span>
+              </td>
+            </tr>
+
+            <tr>
+              <td>04</td>
+              <td>DR-004</td>
+              <td>Dr. Arjun Menon</td>
+              <td>11:00 AM — 07:00 PM</td>
+              <td>Dermatologist</td>
+              <td>
+                <span class="doctor-status offline"> Offline </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
     <script src="app.js"></script>
   </body>
 </html>
