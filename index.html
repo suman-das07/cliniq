@@ -24,6 +24,9 @@
     />
   </head>
   <body>
+    <div class="overlays">
+
+    </div>
     <header>
       <div class="title">
         <h1>Clinic HQ</h1>
@@ -72,8 +75,8 @@
       </div>
     </div>
     <div class="actions">
-      <button>Register Patient</button>
-      <button>Book Appointment</button>
+      <button id="patient-register">Register Patient</button>
+      <button id="book-appointment">Book Appointment</button>
     </div>
     <div class="patients">
       <div class="text">
@@ -85,7 +88,7 @@
           type="search"
           name="search-bar"
           id="search-bar"
-          placeholder="Search Patients by Name / ID             &   Hit Enter to get Search results"
+          placeholder="Search Patients by Name / Phone No.  &   Hit Enter to get Search results"
         />
       </div>
       <div class="patient-search">
@@ -108,7 +111,7 @@
               <td>9876543210</td>
               <td>
                 <button class="view-patient" type="button">
-                  View <Patient> </Patient>
+                  View Patient
                 </button>
                 <button class="book-patient" type="button">
                   Book Appointment
@@ -295,6 +298,9 @@
           id="search-bar-doctor"
           placeholder="Search Doctors by Name / ID  &   Hit Enter to get Search results"
         />
+         <div class="add-doctor">
+      <button>Add Doctor</button>
+     </div>
       </div>
 
       <div class="doctor-table-wrapper">
@@ -360,6 +366,10 @@
         </table>
       </div>
     </div>
+    <footer>
+       <h5 id="copy">&copy;</h5>
+       <h5>2026 Clinic HQ. All rights reserved. Developed by Suman Das</h5>
+    </footer>
     <script src="app.js"></script>
   </body>
 </html>
