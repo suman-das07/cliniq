@@ -1,0 +1,147 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: rgb(194, 194, 194);
+  color: rgb(51, 51, 51);
+  transition: all 0.3s;
+}
+
+body>header {
+  /* background-color: black; */
+  padding: 0 4vw;
+  height: 18vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10rem;
+  position: fixed;
+  z-index: 1000;
+  background: rgba(194, 194, 194, 0.726);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  top: 0;
+  left: 0;
+
+}
+
+.title {
+  padding: 3vh;
+}
+
+header>.title>h1 {
+  font-family: "Major Mono Display", monospace;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 3rem;
+}
+
+.title>h3 {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 1rem;
+  margin-top: 2vh;
+}
+
+.account>i {
+  font-size: 3rem;
+  cursor: pointer;
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.account>i:hover {
+  transform: scale(1.1);
+}
+
+form {
+  margin-top: 20vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-direction: column;
+  gap: .6rem;
+  font-family: "Space Mono", monospace;
+  font-weight: 600;
+  font-style: normal;
+  font-size: 1.2rem;
+  text-align: left;
+  margin-bottom: 10vh;
+}
+
+form>input {
+  padding: 2vh 4vw;
+  text-align: left;
+  background: transparent;
+  border: 1.6px solid rgb(51, 51, 51);
+  border-radius: 6px;
+  font-size: 1.3rem;
+  font-family: "Space Mono", monospace;
+  font-weight: 500;
+  font-style: normal;
+}
+
+form>select {
+  padding: 2vh 4vw;
+  background: transparent;
+  border: 1.6px solid rgb(51, 51, 51);
+  border-radius: 6px;
+  font-size: 1.3rem;
+  font-family: "Space Mono", monospace;
+  font-weight: 500;
+  font-style: normal;
+}
+form>textarea{
+  padding: 2vh 4vw;
+    background: transparent;
+    border: 1.6px solid rgb(51, 51, 51);
+    border-radius: 6px;
+    font-size: 1.3rem;
+    font-family: "Space Mono", monospace;
+    font-weight: 500;
+    font-style: normal;
+}
+form>.backScreen>button{
+  margin-top: 5vh;
+  padding: 2vh 4vw;
+    background: rgb(51, 51, 51);
+    color: rgb(194, 194, 194);
+    border: none;
+    border-radius: 6px;
+    font-size: 1.3rem;
+    font-family: "Space Mono", monospace;
+    font-weight: 500;
+    font-style: normal;
+    transition: all 0.2s;
+}
+form>.backScreen>button:hover{
+cursor: pointer;
+transform: translateY(-10px);
+}
+form>.backScreen{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+form>.backScreen>#previousScreen{
+  padding: 1vh 2vw;
+    background: rgb(51, 51, 51);
+    color: rgb(194, 194, 194);
+    border: none;
+    border-radius: 6px;
+    font-size: 1.3rem;
+    font-family: "Space Mono", monospace;
+    font-weight: 500;
+    font-style: normal;
+    transition: all 0.2s;
+}
+.backScreen>#previousScreen:hover {
+  cursor: pointer;
+  transform: translateY(-10px);
+}
