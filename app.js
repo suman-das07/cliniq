@@ -74,3 +74,21 @@ function scrollTo() {
   })
 }
 scrollTo();
+
+function openPatientRegister(){
+  let patientRegister = document.querySelector("#patient-register");
+
+  patientRegister.addEventListener("click", function(){
+    window.location.href="forms/patient.html";
+  })
+}
+openPatientRegister();
+
+function openAppointmentBook() {
+  let bookAppointment = document.querySelector("#book-appointment");
+
+  bookAppointment.addEventListener("click", function () {
+    window.location.href = "forms/appointment.html";
+  })
+}
+openAppointmentBook()
