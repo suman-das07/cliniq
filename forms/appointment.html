@@ -34,6 +34,7 @@
     <form id="appointment-form">
       <div class="backScreen">
         <button
+          type="button"
           id="previousScreen"
           onclick="window.location.href = '../index.html'"
         >
@@ -41,12 +42,40 @@
         </button>
         <h2>Book Apppointment</h2>
       </div>
-         
-      <div class="backScreen">
-        <button
-          id="previousScreen"
-          onclick="window.location.href = '../index.html'">Back</button>
-        <button type="submit">Register Patient</button>
+      <div class="section-division">
+        <div class="patient-details">
+          <h3 id="fullName">Name-</h3>
+          <h3>Phone Number-</h3>
+          <h3>DOB-</h3>
+          <h3>Gender-</h3>
+          <h3>E-mail</h3>
+          <h3>Address-</h3>
+          <h3>Blood Group-</h3>
+        </div>
+        <div class="booking-part">
+          <label for="select-doctor">Select Doctor</label>
+          <select name="select-doctor" id="select-doctor">
+            <option value="Dr. Rajesh Kumar">Dr. Rajesh Kumar</option>
+            <option value="Dr. Rajesh Kumar">Dr. Rajesh Kumar</option>
+            <option value="Dr. Rajesh Kumar">Dr. Rajesh Kumar</option>
+          </select>
+          <label for="date">Select Date</label>
+          <input type="date" name="date" id="">
+          <label for="time">Select Time</label>
+          <input type="time" name="time" id="">
+          <label for="appointment-type">Appointment Type</label>
+          <select name="appointment-type" id="">
+            <option value="Select Here" disabled selected> Select Here</option>
+            <option value="General Consultation">General Consultation</option>
+            <option value="Follow-up">Follow-up</option>
+            <option value="New Patient Consultation">New Patient Consultation</option>
+            <option value="Routine Check-up">Routine Check-up</option>
+            <option value="Emergency">Emergency</option>
+            <option value="Procedure">Procedure</option>
+          </select>
+        </div>
+      </div>
+        <button type="submit">Book Appointment</button>
       </div>
     </form>
     <script src="../app.js"></script>
